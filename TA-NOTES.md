@@ -20,7 +20,7 @@ and then dies at run time**:
 ClassNotFoundException: org.hamcrest.SelfDescribing
 ```
 
-Eclipse supplied hamcrest invisibly; Cursor does not. A student whose tests
+Eclipse supplied hamcrest invisibly; VS Code does not. A student whose tests
 compile but explode on run has the wrong jar, not broken code. `--check`
 catches a *missing* jar ("JUnit library MISSING from lib/"); a *wrong* jar is a
 run-time surprise it cannot see.
@@ -31,7 +31,7 @@ Every rule in `raik-style.xml` is `severity=warning`. A missing or misspelled
 warnings**. So "the linter says my code is fine" may mean the linter is not
 running. The guide's "I don't see the yellow squiggly lines" section handles
 this for students; the detail TAs need is *why* it is silent rather than loud,
-and that `gh lab <name>` rewrites the pointer on every run — so re-running the
+and that `gh lab clone <name>` rewrites the pointer on every run, so re-running the
 assignment is the fix, and a student's hand edits to
 `.vscode/settings.json` do not survive it.
 
@@ -118,7 +118,7 @@ lab` then `exec`s itself with `RAIK_UPDATED=1`. Consequences:
 ## Open bug: the multi-root workspace and the linter
 
 Every run rebuilds `<course folder>/RAIK183H.code-workspace` from whatever
-sibling directories contain a `.git`, and Cursor opens *that* rather than the
+sibling directories contain a `.git`, and VS Code opens *that* rather than the
 single assignment. Checkstyle behaves differently in that multi-root workspace
 than with one project open.
 
@@ -155,3 +155,33 @@ against what it asked for rather than trusting the 200.
 **Scopes differ by action.** Only *starting* a repo needs `admin:org`;
 *joining* a partner's does not. So the second partner can often proceed while
 the first is still fixing permissions.
+
+---
+
+## 2027 changes
+
+- **`clone` is the verb.** `gh lab clone <name>` and `gh homework clone <name>`.
+  `accept` still works as an alias, and so does a bare `gh lab <name>`, so old
+  habits and old Slack messages are fine. It prints the real `git clone` line
+  before it runs, so students can see it is plain git.
+- **Fixed folders.** Labs land in `~/RAIK183H/Labs`, homework in
+  `~/RAIK183H/Homework`, created on demand. `gh lab --here` still overrides it
+  (saved per command, as `raik.lab.coursedir` or `raik.homework.coursedir`), so
+  a student who "can't find their lab" can be sent to `gh lab --check`.
+- **VS Code only.** There is no `--ide` choice any more. A student with only
+  Cursor installed gets "No 'code' command" and the install hint.
+- **Settings the tool enforces** (per-lab `.vscode/settings.json`, repaired on
+  every run, and mirrored into the workspace file's `settings` block because
+  VS Code ignores a folder's settings.json for non-folder-scoped settings in a
+  multi-root workspace): autosave after 1.5 seconds, inline suggestions and tab
+  completion off (including Copilot ghost text and next-edit suggestions), four
+  spaces, and Local History with no purge. Chat and the sidebar are untouched.
+- **Local History is evidence.** Every autosave makes a snapshot in `.history/`,
+  next to the code. It is hidden in the explorer, excluded from search noise,
+  and `lib/`, `bin/`, jars, and class files are not snapshotted. A missing
+  `.history/` on a submitted lab is worth a conversation, not an accusation:
+  ask the student to run `gh lab --check` first.
+- **Git defaults.** On first run the tool sets `pull.rebase false` and, if
+  `code` exists, `core.editor "code --wait"`, only when the student has not set
+  them. Without the first one, `git pull` on diverged partner branches fails
+  with "Need to specify how to reconcile divergent branches."

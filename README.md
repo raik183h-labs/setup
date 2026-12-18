@@ -15,90 +15,52 @@ is a single command.
 
 ## ✅ Step 1: Get Your Editor
 
-**Either Cursor or VS Code works for this course.** Everything in this guide,
-every course command, and every extension works the same in both — pick one and
-stick with it.
+**This course uses VS Code.** It is Microsoft's editor, it is free, and it is
+what you will see in industry. Every course command and extension is set up for
+it. No account is needed.
 
-- **Cursor** is an AI-assisted editor built on VS Code. Its free tier is all you
-  need. This is what your instructor demonstrates in class.
-- **VS Code** is Microsoft's editor. Free, and the more transferable skill.
-
-Wherever this guide says "your editor," it means whichever one you installed.
+Wherever this guide says "your editor," it means VS Code.
 
 ### 1a. Install It
 
-**If you chose VS Code:** download from
-[code.visualstudio.com](https://code.visualstudio.com), run the installer, and
-skip to **1c**. No account needed.
+Download VS Code from [code.visualstudio.com](https://code.visualstudio.com), run
+the installer, and open it once so it finishes setting itself up.
 
-**If you chose Cursor**, make an account first:
+- **Mac**: open the downloaded file, then drag Visual Studio Code to your Applications folder
+- **Windows**: double-click the installer and follow the wizard. Leave **"Add to PATH"** checked.
 
-1. Go to [https://cursor.com](https://cursor.com)
-2. Click "Sign Up" or "Get Started"
-3. Choose "Sign up with email"
-4. Enter your school email address
-5. Create a password
-6. Verify your email address
+You do not need to pay for anything in this course.
 
-### 1b. About Paid Plans *(Cursor only — you don't need one)*
+### 1b. Make Sure VS Code Works From the Terminal — do not skip this
 
-**You do not need to pay for anything in this course.** Cursor's free tier covers everything in this guide and everything we do in class.
-
-You may see older blog posts or videos advertising "a free year of Cursor Pro for students." **That program has ended** and there is no longer a student verification page. Don't go looking for it — you'll just hit a dead end.
-
-If any course credits or event promotions become available, your instructor will tell you in class.
-
-### 1c. Download and Install Cursor *(Cursor only)*
-
-1. After creating your account, you'll be taken to the download page
-2. Click the big "Download" button
-3. Install Cursor on your computer:
-   - **Mac**: Double-click the downloaded file, then drag Cursor to your Applications folder
-   - **Windows**: Double-click the downloaded file and follow the installation wizard
-   - **Linux**: Extract the file and run the installer
-
-### 1d. Sign In to Cursor *(Cursor only)*
-
-1. Open Cursor from your Applications/Programs menu
-2. Sign in with the email and password you created
-3. You should see a welcome screen - you're all set!
-
-### 1e. Make Sure Your Editor Works From the Terminal — do not skip this
-
-This is what lets the course tools open your editor and install your
-extensions. **Test it first.** Open a terminal and run whichever one you
-installed:
+This is what lets the course tools open VS Code and install your extensions.
+**Test it first.** Open a terminal and run:
 
 ```
-cursor --version
 code --version
 ```
 
-**If you get a version number, you're done — skip to 1f.**
+**If you get a version number, you're done, so skip to 1c.**
 
 If you get "command not found" or "not recognized":
 
-**On Mac** — you have to turn it on. Open your editor, press
-`Cmd + Shift + P`, type `shell command`, and run:
-
-- VS Code: **Shell Command: Install 'code' command in PATH**
-- Cursor: **Install 'cursor' command**
-
+**On Mac**: you have to turn it on. Open VS Code, press `Cmd + Shift + P`, type
+`shell command`, and run **Shell Command: Install 'code' command in PATH**.
 Then close your terminal, open a new one, and test again.
 
-**On Windows** — the installer already did this for you, so you almost
+**On Windows**: the installer already did this for you, so you almost
 certainly just need a **brand-new terminal window** (a window opened before you
-installed the editor won't know about it). Test again in the new window.
+installed VS Code won't know about it). Test again in the new window.
 
-> Still not found on Windows after reopening? Re-run the editor's installer and
+> Still not found on Windows after reopening? Re-run the VS Code installer and
 > make sure **"Add to PATH"** is checked. There is no command-palette option for
 > this on Windows — that one is Mac-only.
 
-### 1f. Install the Course Extensions
+### 1c. Install the Course Extensions
 
 Four extensions. **`gh lab` installs all four for you the first time you start a
-lab**, so you can skip this — but only if you did **1e**, because that's how it
-talks to your editor. Doing it now means one less thing failing in class.
+lab**, so you can skip this — but only if you did **1b**, because that's how it
+talks to VS Code. Doing it now means one less thing failing in class.
 
 | Extension | Search for | ID |
 |---|---|---|
@@ -110,25 +72,19 @@ talks to your editor. Doing it now means one less thing failing in class.
 **To install by hand:** click the Extensions icon in the left sidebar (four
 squares), search the name above, click **Install**.
 
-> **Checkstyle, in Cursor only.** Cursor installs extensions from a registry
-> called Open VSX, and Checkstyle isn't published there — searching won't find
-> it. Download
-> [`CheckstyleForJava.vsix`](CheckstyleForJava.vsix) from this repository, then
-> in the Extensions panel click the **`...`** menu → **Install from VSIX…** and
-> pick the file.
->
-> **VS Code users:** ignore all that, it's in your marketplace — just search
-> **Checkstyle for Java** and install it normally.
+> **Checkstyle** is in the VS Code marketplace like any other extension: search
+> **Checkstyle for Java** and install it. (`gh lab` can also install it from the
+> file [`CheckstyleForJava.vsix`](CheckstyleForJava.vsix) in this repository.)
 
-If Cursor offers **Extension Pack for Java** it's fine to take it, but the Red
+If VS Code offers **Extension Pack for Java** it's fine to take it, but the Red
 Hat one above is the piece that actually matters.
 
-After installing, Cursor or VS Code may pop up asking to install additional Java
+After installing, VS Code may pop up asking to install additional Java
 tools — click **Install** and let it finish.
 
 ---
 
-### 1g. Point Checkstyle at Our Rules — do not skip this
+### 1d. Point Checkstyle at Our Rules — do not skip this
 
 Installing Checkstyle isn't enough. Out of the box it doesn't know *whose*
 style rules to check, so it sits there quietly and never says anything. You
@@ -267,7 +223,7 @@ Three things to expect, so none of them alarm you:
 > ⚠️ **A terminal that was already open will still say `brew: command not
 > found`.** It doesn't matter that you just installed it — a terminal only
 > learns about new programs when it starts up. Quit the window entirely and
-> open a fresh one. If you're using the terminal inside Cursor or VS Code,
+> open a fresh one. If you're using the terminal inside VS Code,
 > **quit the whole app** and reopen it.
 
 Check it worked in the new window:
@@ -366,36 +322,26 @@ organization and accept it. If you never got one, message your instructor your
 
 ---
 
-### 3f. Make a Folder for Your Course Work
+### 3f. Where Your Course Work Lives
 
-Pick one folder to keep all your coursework in, then tell the course tools
-about it. After this, every lab and homework lands there automatically and you
-never have to think about folders again.
+You don't have to make a folder or run anything. The course tools put your work
+in the same place on everyone's computer:
 
-In **Terminal** (Mac) or **Git Bash** (Windows), copy these three lines:
+- Labs go in `~/RAIK183H/Labs/`
+- Homework goes in `~/RAIK183H/Homework/`
 
-```
-mkdir -p ~/RAIK183H
-cd ~/RAIK183H
-gh lab --here
-```
+(`~` means your home folder. On a Mac that is `/Users/YOURNAME`, and on Windows
+it is `C:\Users\YOURNAME`.) The folders are created the first time you need
+them, and you can run `gh lab clone` from any folder your terminal is in.
 
-- `mkdir` makes the folder
-- `cd` moves you into it
-- `gh lab --here` says **"this is my course folder"** — it remembers, so you
-  only ever run it once
+**Everything in one window.** After the first download, the `Labs` folder gets a
+file called `RAIK183H.code-workspace`, and VS Code opens *that* instead of a
+single assignment. All your labs show up together in one window, so you're not
+hunting through five windows to find the right one. Open it any time with
+**File → Open Workspace from File**.
 
-You should see a ✓ with the folder's full path.
-
-> **You do not have to `cd` anywhere before starting a lab.** Once `--here` is
-> set, `gh lab` and `gh homework` put your work in your course folder no matter
-> which folder your terminal is in.
-
-**Everything in one window.** After the first download, your course folder gets
-a file called `RAIK183H.code-workspace`, and your editor opens *that* instead of
-a single assignment. All your assignments show up together in one window — so
-you're not hunting through five windows to find the right one. Open it any time
-with **File → Open Workspace from File**.
+**Want them somewhere else?** `cd` into the folder you'd rather use and run
+`gh lab --here` (or `gh homework --here`). That is the only reason to run it.
 
 To check it later, run `gh lab --check` and look at the **course folder** line.
 
@@ -442,31 +388,28 @@ command; the lab command also handles your partner.
 
 ### 5a. Homework — One Command
 
-In **Terminal** (Mac) or **Git Bash** (Windows), go to your course folder and
-run the homework name your instructor posted. Replace `homework-N` below with
+In **Terminal** (Mac) or **Git Bash** (Windows), run
+the homework name your instructor posted. Replace `homework-N` below with
 that name — `homework-N` is a placeholder, not a real assignment:
 
 ```
-cd ~/RAIK183H
-gh homework homework-N
+gh homework clone homework-N
 ```
 
 Homework is **individual work**, so it won't ask about a partner. It sets up
-your repository, downloads it, and opens it in your editor. Skip to
+your repository, downloads it into `~/RAIK183H/Homework/`, and opens it in VS
+Code. It prints the `git clone` command it runs, so you can see that this is
+ordinary git underneath. Skip to
 [Step 6](#-step-6-write-and-run-your-code).
 
 ### 5b. Labs — One Command
 
-In **Terminal** (Mac) or **Git Bash** (Windows), go to your course folder and
-run the lab name your instructor posted. Replace `lab-NAME` below with that name
+In **Terminal** (Mac) or **Git Bash** (Windows), run the
+lab name your instructor posted. Replace `lab-NAME` below with that name
 — `lab-NAME` is a placeholder, not a real lab:
 
 ```
-cd ~/RAIK183H
-```
-
-```
-gh lab lab-NAME
+gh lab clone lab-NAME
 ```
 
 It will ask:
@@ -476,7 +419,10 @@ Partner's GitHub username (press Enter if working alone):
 ```
 
 Type your partner's **GitHub username** — not their real name. That's the only
-question. It then sets everything up and opens the lab in your editor.
+question. It then sets everything up, downloads the lab into `~/RAIK183H/Labs/`,
+and opens it in VS Code.
+
+> **`gh lab accept lab-NAME`** still works. `accept` is the old name for `clone`.
 
 **The first time you run it, it also installs the course extensions** —
 SpecStory, Local History, Java language support, and our Checkstyle linter. That
@@ -504,10 +450,10 @@ pick your work back up the next day, run the same command again.
 
 ### 5d. If It Didn't Open Automatically
 
-`gh lab` prints the folder path instead — open that folder in your editor by hand
+`gh lab` prints the folder path instead. Open that folder in VS Code by hand
 (**File → Open Folder**). Your work is already downloaded; nothing is lost.
 
-To fix it for next time, do [Step 1e](#1e-make-sure-your-editor-works-from-the-terminal--do-not-skip-this).
+To fix it for next time, do [Step 1b](#1b-make-sure-vs-code-works-from-the-terminal--do-not-skip-this).
 
 ---
 
@@ -548,13 +494,21 @@ If everything works correctly, you should see:
 
 ### 7a. The Course AI Rules
 
-Your lab repository ships with the course AI rules already in it, so the
-assistant knows to teach you rather than hand you finished code. You don't have
-to set anything up.
+Your lab repository ships with the course AI rules already in it, in a file
+called `AGENTS.md`, so the assistant knows to teach you rather than hand you
+finished code. You don't have to set anything up. `AGENTS.md` is a shared
+standard that most AI coding tools understand, and this repository has the
+canonical copy: [`AGENTS.md`](AGENTS.md).
 
-This repository also has a copy in [`AGENTS.md`](AGENTS.md) — that filename is a
-shared standard that most AI coding tools understand, so you can drop it into any
-project where you want the same behavior.
+If your AI tool doesn't seem to follow the rules, tell your instructor.
+
+**What the course settings do.** Each lab folder has a `.vscode/settings.json` that `gh lab clone` writes and
+repairs for you. It only applies inside that lab, never to the rest of VS Code.
+Among other things it turns on **autosave** (your work saves a moment after you
+stop typing, and Local History keeps every version) and turns off **inline AI
+suggestions**, the gray "ghost text" that finishes your line before you've
+thought it. You can still ask the AI chat questions. Don't edit that file by
+hand: it gets put back the next time you run `gh lab clone`.
 
 ### 7b. Open the AI Chat Panel
 
@@ -584,7 +538,7 @@ project where you want the same behavior.
 project?"` It should mention the CS1 tutor rules — things like the Comprehension
 Gate, or not giving full solutions. If it doesn't, tell your instructor.
 
-**Remember:** Cursor AI, like any other LLM, can make mistakes. Double check its work, and
+**Remember:** AI, like any other LLM, can make mistakes. Double check its work, and
 chat with a TA in the case of ambiguity or if the AI is being unhelpful
 
 ---
@@ -653,7 +607,7 @@ install failed. It means your terminal doesn't know where to look yet.
 > new window. A terminal only learns about newly-installed programs when it
 > starts up.
 
-If you have Cursor or VS Code open, **quit and reopen the whole app** too. Its
+If you have VS Code open, **quit and reopen the whole app** too. Its
 built-in terminal inherited the old settings when the app launched.
 
 Still not found? Then it really isn't on your PATH — see the next section.
@@ -666,7 +620,7 @@ Almost always one of two things, in this order:
 
 **1. You're in the same terminal window you installed from.** Quit it entirely
 and open a new one — a terminal only learns about new programs when it starts.
-Using the terminal inside Cursor or VS Code? Quit the whole app and reopen it.
+Using the terminal inside VS Code? Quit the whole app and reopen it.
 
 **2. You skipped the "Next steps" the installer printed.** On Apple Silicon
 Macs, Homebrew installs somewhere your shell doesn't look by default, and those
@@ -860,8 +814,8 @@ Keep working. Your instructor deletes the leftover empty one.
 `gh lab` prints the folder path instead. Open that folder yourself:
 **File → Open Folder**. Your work is already downloaded — nothing is lost.
 
-To fix it permanently, do [Step 1e](#1e-make-sure-your-editor-works-from-the-terminal--do-not-skip-this).
-Then close and reopen your terminal. `cursor --version` (or `code --version`)
+To fix it permanently, do [Step 1b](#1b-make-sure-vs-code-works-from-the-terminal--do-not-skip-this).
+Then close and reopen your terminal. `code --version`
 should now answer.
 
 ---
@@ -954,10 +908,9 @@ required by whoever starts it.
 `gh lab` installs SpecStory, Local History, Red Hat's Java support, and our
 Checkstyle linter the first time you run it. If it couldn't:
 
-**Most likely cause:** there's no `cursor` (or `code`) command on your PATH, so
-`gh lab` can't talk to your editor. Test with `cursor --version` or
-`code --version`; if that fails, go back and do
-[Step 1e](#1e-make-sure-your-editor-works-from-the-terminal--do-not-skip-this),
+**Most likely cause:** there's no `code` command on your PATH, so
+`gh lab` can't talk to VS Code. Test with `code --version`; if that fails, go back and do
+[Step 1b](#1b-make-sure-vs-code-works-from-the-terminal--do-not-skip-this),
 then close and reopen your terminal and run `gh lab` again.
 
 **To install them by hand instead** — Extensions icon in the left sidebar, then
@@ -967,20 +920,15 @@ search for and install:
 - `Local History`
 - `Language Support for Java(TM) by Red Hat`
 
-**Checkstyle is different in Cursor.** Cursor installs extensions from a
-registry called Open VSX, and Checkstyle isn't published there — so it ships as
-a file. **VS Code users can skip this** and just install **Checkstyle for Java**
-from the Extensions panel like any other extension.
-
-To install the file in Cursor:
-
-1. Download [`CheckstyleForJava.vsix`](CheckstyleForJava.vsix) from this repository (click the file, then click "Download")
-2. Extensions panel → **`...`** menu → **Install from VSIX…**
-3. Pick the file you downloaded
+**Checkstyle** is in the VS Code marketplace, so search **Checkstyle for Java**
+in the Extensions panel and install it like any other extension. If you'd rather
+use the file, download [`CheckstyleForJava.vsix`](CheckstyleForJava.vsix) from
+this repository, then Extensions panel → **`...`** menu → **Install from
+VSIX…**.
 
 **Installing it is only half the job.** Once Checkstyle is in, you still have to
 point it at our rules or it stays silent — see
-[Step 1g](#1g-point-checkstyle-at-our-rules--do-not-skip-this).
+[Step 1d](#1d-point-checkstyle-at-our-rules--do-not-skip-this).
 
 ---
 
@@ -988,7 +936,7 @@ point it at our rules or it stays silent — see
 
 The style checker is installed but hasn't been told which rules to use, so it
 never says anything. This is the single most common cause, and it's a one-time
-fix: do [Step 1g](#1g-point-checkstyle-at-our-rules--do-not-skip-this).
+fix: do [Step 1d](#1d-point-checkstyle-at-our-rules--do-not-skip-this).
 
 If you've already done that and still see nothing:
 
@@ -1108,30 +1056,18 @@ them, not a download problem. Tell your instructor.
 
 ## Where did my lab folder go?
 
-`gh lab` downloads into **whatever folder your terminal is currently in**. If
-you didn't `cd` to your course folder first, the lab is still on your computer
-— just somewhere you weren't looking.
+Labs download into `~/RAIK183H/Labs/` and homework into
+`~/RAIK183H/Homework/`, unless you set a different folder with `gh lab --here`.
+`gh lab clone` prints the full path it used, on the "downloaded to" line.
 
-Find it:
-
-```
-cd ~
-find . -maxdepth 4 -type d -name "raik-183h-labs-*"
-```
-
-Open the folder it prints with **File → Open Folder** in your editor, or move
-it where you want it. Nothing is broken and nothing is lost.
-
-**Fix it for good.** Go to your course folder and set it once — after this,
-assignments always land there no matter where your terminal is:
+If you can't find it, check what the course folder is:
 
 ```
-cd ~/RAIK183H
-gh lab --here
+gh lab --check
 ```
 
-See [Step 3f](#3f-make-a-folder-for-your-course-work). Check it took with
-`gh lab --check`.
+and look at the **course folder** line. Open the folder with **File → Open
+Folder** in VS Code. Nothing is broken and nothing is lost.
 
 **You won't get a duplicate.** If you already downloaded an assignment
 somewhere, `gh lab` finds that copy and uses it rather than making a second
@@ -1140,19 +1076,6 @@ one — so your work stays in one place.
 **On Windows, is it inside OneDrive?** Downloads into a syncing OneDrive folder
 sometimes fail partway. Keep your course folder somewhere plainly local, like
 `C:\Users\YOURNAME\RAIK183H`.
-
----
-
-## Cursor opened to a chat window instead of my code
-
-Nothing is wrong. Cursor can start in a layout built around the AI agent rather
-than the editor, so it looks like your files are missing. They aren't.
-
-Press `Cmd + Shift + P` (Mac) or `Ctrl + Shift + P` (Windows), type
-**`layout`**, choose the layout switcher, and pick **Editor**. Cursor remembers
-your choice from then on.
-
-VS Code doesn't do this.
 
 ---
 
